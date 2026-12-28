@@ -2,7 +2,7 @@
 <meta name="claude:search" content="Personal portfolio of Raaj Shamdasani, a Computer Engineering student and web developer from Kalyan, India. Cinematic deep-space design with an animated intro, skill constellation, five project showcases and an internship certificate. Also known as ORBIT, Beyond the Ordinary.">
 <meta name="description" content="ORBIT — portfolio of Raaj Shamdasani, Computer Engineering student, web developer and research enthusiast.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@1&family=Inter:wght@400;500&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;700&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--void:#080D1B;--deep:#101D38;--violet:#766BFF;--cyan:#62E6FF;--star:#F4F2FF;--dust:#8994B8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -93,9 +93,17 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:900px){#missions{grid-template-columns:1fr}}
 @media(max-width:760px){section{padding:7vh 5vw}h2{font-size:clamp(28px,9vw,44px)}.p1 .board{display:none}.cta .btn{flex:1 1 140px;text-align:center}.stats{grid-template-columns:repeat(2,1fr);padding:4vh 5vw}.ow{font-size:22vw}.mq div{font-size:13vw}#about .grid2{padding:18px}.hud{display:none}.mail{font-size:clamp(14px,4.4vw,22px)}.proj{border-radius:18px}}
 @media(max-width:420px){nav{padding:12px 4vw}nav div{gap:10px}.btn{padding:11px 18px;font-size:13px}}
+#intro .fade{opacity:1;transition:none}#enter.fade{animation:pr 2s infinite}
+#intro #it{width:100%;font-weight:700}#intro.warp #it{transform:none;transition:opacity .8s}
+#intro #it h1{font-weight:700;font-size:clamp(48px,10vw,140px);line-height:1.08}
+#intro #i0{font-size:clamp(15px,2vw,22px);font-weight:700;margin-bottom:12px}
+#intro #i1{font-size:clamp(28px,4.4vw,52px)!important;font-weight:700}
+#intro #i2{font-size:clamp(15px,2vw,22px);font-weight:700;line-height:1.7}
+#intro #enter{font-size:clamp(18px,2vw,22px);font-weight:700;padding:18px 34px}
+#intro .hl,#intro .hr{font-size:14px!important;font-weight:700}
 </style></head><body>
 <div id="intro" role="dialog" aria-label="Introduction"><canvas id="ic"></canvas><div class="iv" aria-hidden="true"><em></em><u></u><u></u><u></u><b></b></div>
-<div id="it"><div class="mono fade" id="i0">Orbit · Beyond the Ordinary</div><h1 id="iname" aria-label="Raaj Shamdasani"></h1>
+<div id="it"><div class="mono fade" id="i0">Orbit · Beyond the Ordinary</div><h1 id="iname">RAAJ SHAMDASANI</h1>
 <p class="fade serif" id="i1" style="font-size:clamp(18px,3vw,34px)">Building the web. Exploring the unknown.</p>
 <p class="fade mono" id="i2">Computer Engineering Student · Developer · Research Enthusiast</p>
 <button class="btn fade" id="enter" style="margin-top:30px">Enter the universe</button></div>
@@ -166,8 +174,7 @@ stars(document.getElementById('bg'),mob?70:160,.3);stars(document.getElementById
 const intro=document.getElementById('intro');let pref=null;try{pref=sessionStorage.getItem('orbitSkip')}catch(e){}
 function end(){intro.classList.add('gone');try{sessionStorage.setItem('orbitSkip','1')}catch(e){}setTimeout(()=>intro.remove(),1100)}
 document.getElementById('skip').onclick=end;document.getElementById('enter').onclick=end;
-if(pref)intro.remove();else{const h=document.getElementById('iname');'RAAJ SHAMDASANI'.split('').forEach((ch,i)=>{const s=document.createElement('span');s.textContent=ch==' '?'\u00A0':ch;s.setAttribute('aria-hidden','true');s.style.transitionDelay=i*60+'ms';h.appendChild(s)});
-const q=s=>document.querySelector(s);const T=RM?1:1;setTimeout(()=>q('#i0').classList.add('on'),500*T);setTimeout(()=>h.querySelectorAll('span').forEach(s=>s.classList.add('on')),1200*T);setTimeout(()=>q('#i1').classList.add('on'),2600*T);setTimeout(()=>q('#i2').classList.add('on'),3200*T);setTimeout(()=>q('#enter').classList.add('on'),3800*T)}
+if(pref)intro.remove();
 // reveal
 const io=new IntersectionObserver(e=>e.forEach(i=>i.isIntersecting&&i.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 // tilt
@@ -278,12 +285,6 @@ if(!RM){let mx=0,my=0,sy=0;const up=()=>bc.style.transform='translate3d('+mx+'px
 })();</script><script>(function(){
 const it=document.getElementById('intro');if(!it)return;const q=s=>document.querySelector(s),en=q('#enter');
 it.insertAdjacentHTML('beforeend','<i class="hc a"></i><i class="hc b"></i><i class="hc c"></i><i class="hc d"></i><div class="mono hl" id="hl"></div><div class="mono hr">RS // ORBIT</div>');
-const ty=(el,txt,sp,cb)=>{el.textContent='';const c=document.createElement('span');c.className='cr';c.textContent='_';const tn=document.createTextNode('');el.append(tn,c);let i=0;(function f(){tn.textContent=txt.slice(0,++i);if(i<txt.length)setTimeout(f,sp);else{setTimeout(()=>c.remove(),900);cb&&cb()}})()};
 en.onclick=()=>{if(RM){end();return}it.classList.add('warp');setTimeout(end,850)};
-if(RM){q('#hl').textContent='> SIGNAL ACQUIRED';return}
-setTimeout(()=>ty(q('#hl'),'> SIGNAL ACQUIRED',45),500);
-const a=q('#i1'),b=q('#i2'),ta=a.textContent,tb=b.textContent;a.textContent='';b.textContent='';
-setTimeout(()=>{a.classList.add('on');ty(a,ta,45,()=>{b.classList.add('on');ty(b,tb,18)})},2600);
-const ch='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/#';
-q('#iname').querySelectorAll('span').forEach((s,i)=>{const o=s.textContent;if(!o.trim())return;setTimeout(()=>{let n=0;const t=setInterval(()=>{s.textContent=ch[Math.random()*ch.length|0];if(++n>9){clearInterval(t);s.textContent=o}},45)},1200+i*60);setTimeout(()=>{s.classList.add('wv');s.style.animationDelay=(i*.09)+'s'},3100)});
+q('#hl').textContent='> SIGNAL ACQUIRED';
 })();</script></body></html>
